@@ -1,7 +1,14 @@
 const $=sel=>document.querySelector(sel), all=sel=>Array.from(document.querySelectorAll(sel));
 const icon=n=>'<i class="ico" aria-hidden="true">'+icons[n]+'</i>';
 const outline=(d)=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
-Object.assign(icons,{Download:outline('M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4'),Outbound:outline('M5 19 19 5M6 5h13v13'),Down:outline('M12 3v17m-7-7 7 7 7-7'),Forward:outline('M3 12h17m-7-7 7 7-7 7'),Up:outline('M12 21V4m-7 7 7-7 7 7'),Reset:outline('M3 4v6h6M3 10a9 9 0 1 1 1 7')});
+Object.assign(icons,{
+ Eye:outline('M2 12C8 2 16 2 22 12 16 22 8 22 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0'),
+ Sphere:outline('M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M4 8c-6 0-2 5 6 8s15 2 11-3M5 6c6-4 11 7 9 14'),
+ Radar:outline('M20.5 9a9 9 0 1 1-5.5-5.5M17 12a5 5 0 1 1-5-5M12 12l9-9M7 18l1 1M4 9h1'),
+ Reader:outline('M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14'),
+ Link:outline('M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 4a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2'),
+ Minus:outline('M5 12h14'),Pause:outline('M8 5v14M16 5v14'),Play:outline('M6 4l13 8-13 8z'),
+ Download:outline('M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4'),Outbound:outline('M5 19 19 5M6 5h13v13'),Down:outline('M12 3v17m-7-7 7 7 7-7'),Forward:outline('M3 12h17m-7-7 7 7-7 7'),Up:outline('M12 21V4m-7 7 7-7 7 7'),Reset:outline('M3 4v6h6M3 10a9 9 0 1 1 1 7')});
 function languageLabels(){
  document.title=tr(['Ameen Ababneh — SOC Analyst','أمين عبابنة — محلّل عمليات أمنية']);
  for(const [sel,en,ar] of [['#nav','Main navigation','القائمة الرئيسية'],['#menu','Toggle navigation','القائمة'],['#filters','Project filters','تصفية المشاريع'],['#close','Close dialog','إغلاق'],['#copy','Copy email address','نسخ البريد الإلكتروني'],['#globe','Network globe centred on Amman. Drag or use the arrow keys to rotate. Press Home to reset.','مجسّم تفاعلي للكرة الأرضية. اسحب أو استخدم الأسهم للتدوير، واضغط مفتاح البداية لإعادة التوسيط.'],['#reset','Recenter on Amman','إعادة التوسيط على عمّان']]){
@@ -81,7 +88,7 @@ function project(i){
  }
 }
 const lang=$('#lang');const dictionary=all('[data-ar]').map(e=>[e,e.textContent]);
-function translate(ar){arabic=ar;document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('#lang span').textContent=ar?'EN':'عربي';$('#lang span').lang=ar?'en':'ar';languageLabels();lang.setAttribute('aria-label',ar?'Switch to English':'التحويل إلى العربية');dictionary.forEach(([el,en])=>el.textContent=ar?el.dataset.ar:en);sections();closeMenu();highlight()}
+function translate(ar){arabic=ar;document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';$('#lang span').textContent=ar?'EN':'عربي';$('#lang span').lang=ar?'en':'ar';languageLabels();lang.setAttribute('aria-label',ar?'Switch to English':'التحويل إلى العربية');dictionary.forEach(([el,en])=>el.textContent=ar?el.dataset.ar:en);sections();closeMenu();highlight();document.dispatchEvent(new Event('localechange'))}
 lang.onclick=()=>{translate(!arabic);try{localStorage.setItem('language',arabic?'ar':'en')}catch{}};
 const links=all('#nav a'),menu=$('#menu');
 menu.onclick=e=>{e.stopPropagation();if($('#nav').classList.contains('open'))return closeMenu();$('#nav').classList.add('open');menu.setAttribute('aria-expanded','true');$('#menu i').innerHTML=icons.X};

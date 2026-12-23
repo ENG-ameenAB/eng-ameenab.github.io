@@ -13,10 +13,13 @@
 <title>Ameen Ababneh — SOC Analyst</title>
 <link rel="icon" href="mark.svg?v=3" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="assets/display.woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer src="icons.js"></script>
-<script defer src="globe.js"></script>
-<script defer src="app.js?v=3"></script>
+
+<link rel="stylesheet" href="experience.css?v=4">
+<script defer src="app.js?v=4"></script>
+<script defer src="viewer.js?v=4"></script>
+<script defer src="globe.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#main" data-ar="انتقل إلى المحتوى">Skip to content</a>
@@ -39,21 +42,29 @@
 <h1><span data-ar="أمين عبابنة">Ameen Ababneh</span><b aria-hidden="true">.</b></h1>
 <div class="role"><span data-ar="محلّل عمليات أمنية">SOC Analyst</span><svg viewBox="0 0 84 34" width="77" height="31" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 18h16l5-10 7 21L37 3l9 29 7-22 6 14 4-6h17"/></svg></div>
 <p data-ar="أحلّل التنبيهات الأمنية في مختبرات التدريب. أقارن تنبيهات Elastic&nbsp;Defend بسجلات ويندوز وحركة الشبكة لتتبّع ما حدث وتحديد الحالات التي تستدعي التصعيد.">I investigate security alerts in SOC labs. I use Elastic Defend, Windows logs and network traffic to trace what happened and decide when to escalate.</p>
-<div class="actions"><a class="btn solid" href="Ameen_Ababneh_SOC_Analyst.pdf" download="Ameen_Ababneh_SOC_Analyst.pdf"><i data-icon="Download"></i><span data-ar="تنزيل السيرة">Download CV</span></a>
-<a class="btn secondary" href="#projects"><span data-ar="استعرض المشاريع">View projects</span><i data-icon="Down"></i></a></div>
+<div class="actions cvActions"><a class="btn solid" href="Ameen_Ababneh_SOC_Analyst.pdf" download="Ameen_Ababneh_SOC_Analyst.pdf"><i data-icon="Download"></i><span data-ar="تنزيل السيرة">Download CV</span></a>
+<a class="btn secondary viewCV" href="#cv" aria-haspopup="dialog"><i data-icon="Eye"></i><span data-ar="عرض السيرة">View CV</span></a>
+<a class="projectJump" href="#projects"><span data-ar="استعرض المشاريع">View projects</span><i data-icon="Down"></i></a></div>
 <div class="socials" data-socials></div>
 </div>
-<div class="visual" dir="ltr">
+<div class="visual" dir="ltr" id="visual" data-view="glass">
 <svg class="scope" viewBox="0 0 600 600" aria-hidden="true" fill="none">
-<circle cx="300" cy="300" r="267" stroke="#4978d3" stroke-opacity=".19" stroke-dasharray="2 7"/>
-<circle cx="300" cy="300" r="236" stroke="#4c72d0" stroke-opacity=".13"/>
-<path d="M300 22v22m0 512v22M22 300h22m512 0h22M86 122h14m-7-7v14m410 315h14m-7-7v14" stroke="#6995df" stroke-width="1.5"/>
+<circle cx="300" cy="300" r="265" stroke="#4476df" stroke-opacity=".38" stroke-dasharray="1 7"/>
+<circle cx="300" cy="300" r="247" stroke="#5997ff" stroke-opacity=".18"/>
+<path d="M300 21v20m0 518v20M21 300h20m518 0h20M84 124h14m-7-7v14m413 306h14m-7-7v14" stroke="#6995df" stroke-width="1.5"/>
 <path d="M53 198a267 267 0 0 1 154-148M380 555a267 267 0 0 0 184-215" stroke="#92b8f4" stroke-width="1.3"/>
 <g fill="#5486ee"><circle cx="184" cy="60" r="4"/><circle cx="74" cy="442" r="3"/><circle cx="549" cy="396" r="4"/></g>
-<g fill="#10b797"><circle cx="511" cy="136" r="4"/><circle cx="127" cy="505" r="3"/></g>
 </svg>
 <canvas id="globe" width="1160" height="1100" tabindex="0" role="img" aria-label="Network globe centred on Amman. Drag or use the arrow keys to rotate. Press Home to reset."></canvas>
-<div class="map-note"><i data-icon="Rotate3D"></i><span data-ar="اسحب لتدوير الكرة">Drag to rotate</span><button id="reset" aria-label="Recenter globe on Amman" title="Recenter on Amman"><i data-icon="Reset"></i></button></div>
+<div id="markers" hidden></div>
+<div class="orbHint"><span id="orbTip"></span></div>
+<div class="orbControls">
+<div class="switcher" role="group" aria-label="Globe mode" id="switchGlobe">
+<button id="glass" type="button" aria-pressed="true"><i data-icon="Sphere"></i><span data-ar="هولوغرام">Hologram</span></button>
+<button id="radar" type="button" aria-pressed="false"><i data-icon="Radar"></i><span data-ar="رادار العمليات">SOC radar</span></button>
+</div>
+<div class="orbTools"><button id="motion" type="button" aria-label="Pause motion"><i data-icon="Pause"></i></button><button type="button" id="reset" aria-label="Recenter on Amman" title="Recenter on Amman"><i data-icon="Reset"></i></button></div>
+</div>
 </div>
 </div>
 <div class="wrap stats">
@@ -104,11 +115,36 @@
 <div class="contact-items">
 <div class="reach"><i data-icon="Mail"></i><a href="mailto:ameenababneh22@gmail.com"><small data-ar="البريد الإلكتروني">Email</small><bdi>ameenababneh22@gmail.com</bdi></a><button id="copy" aria-label="Copy email address" title="Copy email address"><i data-icon="Copy"></i></button></div>
 <div class="reach"><i data-icon="Phone"></i><a href="tel:+962791060412"><small data-ar="رقم الهاتف">Phone</small><bdi dir="ltr">+962 79 106 0412</bdi></a><i data-icon="Outbound"></i></div>
-<a class="btn solid" href="Ameen_Ababneh_SOC_Analyst.pdf" download="Ameen_Ababneh_SOC_Analyst.pdf"><i data-icon="Download"></i><span data-ar="تنزيل السيرة الذاتية (PDF)">Download CV (PDF)</span></a>
+<div class="cvActions"><a class="btn solid" href="Ameen_Ababneh_SOC_Analyst.pdf" download="Ameen_Ababneh_SOC_Analyst.pdf"><i data-icon="Download"></i><span data-ar="تنزيل السيرة">Download CV</span></a><a class="btn secondary viewCV" href="#cv" aria-haspopup="dialog"><i data-icon="Eye"></i><span data-ar="عرض السيرة">View CV</span></a></div>
 </div></section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#home"><img src="mark.svg?v=3" width="39" height="33" alt=""><span>© 2026 Ameen Ababneh</span></a><a href="#home"><span data-ar="العودة للأعلى">Back to top</span><i data-icon="Up"></i></a></div></footer>
 <dialog id="modal" aria-labelledby="dialogTitle"><button id="close" aria-label="Close dialog"><i data-icon="X"></i></button><div id="dialogContent"></div></dialog>
+<dialog id="reader" aria-labelledby="readTitle">
+  <div class="readTop">
+    <div class="readBrand"><img src="mark.svg?v=3" width="39" height="34" alt=""><div><h2 id="readTitle" data-ar="السيرة الذاتية">Curriculum vitae</h2><span dir="ltr">Ameen Ababneh</span></div></div>
+    <div class="readActions">
+      <button id="copyCV" class="plain" type="button"><i data-icon="Link"></i><span data-ar="نسخ الرابط">Copy link</span></button>
+      <button class="btn solid" id="saveCV"><i data-icon="Download"></i><span data-ar="تنزيل">Download</span></button>
+      <button class="plain exitRead" id="exitRead" aria-label="Close CV" autofocus><i data-icon="X"></i></button>
+    </div>
+  </div>
+  <div class="readMenu">
+    <div class="switcher" id="readSwitch">
+      <button id="paper" aria-pressed="true"><i data-icon="FileText"></i>PDF</button>
+      <button id="reflow" aria-pressed="false"><i data-icon="Reader"></i><span data-ar="قراءة مريحة">Reader</span></button>
+    </div>
+    <div id="magnify"><button id="shrink" aria-label="Zoom out"><i data-icon="Minus"></i></button><button id="scale" aria-label="Reset zoom">100%</button><button id="enlarge" aria-label="Zoom in"><i data-icon="Plus"></i></button></div>
+    <select id="jump" aria-label="Jump to section" hidden></select>
+  </div>
+  <div class="scrollTrack"><div id="progress"></div></div>
+  <div id="readBody" dir="ltr" lang="en" tabindex="0">
+    <div id="cvPaper"></div><div id="cvText" hidden></div>
+  </div>
+  <div id="cvStatus" role="status"></div>
+  <div id="cvTip" role="status" hidden></div>
+</dialog>
+
 <div id="notice" role="status" aria-live="polite"></div>
-<noscript>Enable JavaScript to rotate the globe and explore the projects.</noscript>
+<noscript>Enable JavaScript for the interactive globe and CV reader. <a href="Ameen_Ababneh_SOC_Analyst.pdf">Open PDF</a>.</noscript>
 </body></html>
